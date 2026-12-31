@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11121e">
+<meta name="description" content="Discover your personal annual fortune card. One of 500 beautifully illustrated fortunes, drawn just for you.">
+<title>The Annual Fortune — Your year, one card</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="fortunes.js"></script><script defer src="art.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<header class="site-header"><a class="brand" href="./" aria-label="The Annual Fortune home"><span class="brand-icon" aria-hidden="true">✦</span><span>THE ANNUAL<span class="brand-second">FORTUNE</span></span></a><span class="edition"><span class="edition-dot"></span><span id="edition">Annual edition</span></span></header>
+<main class="layout">
+  <section class="intro" aria-labelledby="main-title">
+    <div class="eyebrow"><span class="short-line"></span> YOUR PERSONAL YEARLY READING</div>
+    <h1 id="main-title">Your year,<br> <em>one card.</em></h1>
+    <p class="intro-copy">A little wonder for the year ahead. Discover which of 500 illustrated fortune cards is destined for your name and birthday.</p>
+    <form id="fortune-form" class="form" autocomplete="on">
+      <div class="form-heading"><span class="step-number">01</span><h2>Make it yours</h2></div>
+      <div class="name-row"><div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" placeholder="First name" required maxlength="48"></div><div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" placeholder="Last name" required maxlength="48"></div></div>
+      <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" autocomplete="bday" required min="0001-01-01" aria-describedby="privacy"></div>
+      <p class="privacy" id="privacy"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Your details stay on your device.</p>
+      <button class="primary" id="draw" type="submit"><span>✧</span> Reveal my fortune <span class="button-arrow">→</span></button>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+    <div class="promise"><div class="promise-symbol" aria-hidden="true">✳</div><div><strong>One person. One card. One year.</strong><p>Your fortune stays the same for the entire year, even if you return on another device.</p></div></div>
+  </section>
+  <section class="reading" aria-labelledby="reading-title">
+    <div class="reading-top"><span class="tiny-star">✦</span><h2 id="reading-title">THE CARD THAT FINDS YOU</h2><span class="tiny-star">✦</span></div>
+    <div class="card-stage" id="stage"><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><div class="glint g1" aria-hidden="true">✦</div><div class="glint g2" aria-hidden="true">✧</div><div class="glint g3" aria-hidden="true">✦</div><div class="deck-stack" aria-hidden="true"></div><div class="card-tilt" id="tilt"><div class="card-inner" id="card-inner"><div class="card-face card-back" id="back-face"><canvas id="back" width="1080" height="1440" role="img" aria-label="Mystical golden card back with celestial star illustration"></canvas></div><div class="card-face card-front" id="front-face" aria-hidden="true"><canvas id="front" width="1080" height="1440" role="img" aria-label="Your fortune card"></canvas></div></div></div></div>
+    <div class="reading-bottom" id="reading-bottom"><p class="waiting" id="waiting">Your card is waiting to be revealed.</p><div id="result" hidden><div class="result-summary" aria-live="polite"><p class="result-kicker" id="result-kicker"></p><h3 id="result-title"></h3><p id="result-message"></p><p class="drawn-for" id="result-name"></p></div><button type="button" class="download" id="download"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" stroke-linecap="round" stroke-linejoin="round"/></svg> Download my card <span class="png">PNG</span></button><button type="button" class="reset" id="reset">Draw for someone else</button></div><p id="download-status" role="status" class="download-status"></p></div>
+  </section>
+</main>
+<footer><div><span class="footer-star">✦</span> 500 cards <span>·</span> 20 moods <span>·</span> One annual reading</div><p>For entertainment and reflection, not a prediction of the future.</p></footer>
+<noscript>This website needs JavaScript to draw and download your fortune card.</noscript>
+</body></html>
