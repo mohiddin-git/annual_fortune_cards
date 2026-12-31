@@ -2,6 +2,7 @@
 (function(root){
 'use strict';
 const W=900,H=1200,TAU=Math.PI*2;
+const wish="Wishing you joy, good health and new beginnings.";
 function rand(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};}
 function line(c,points,close=false){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();c.stroke();}
 function circle(c,x,y,r,fill=false){c.beginPath();c.arc(x,y,r,0,TAU);fill?c.fill():c.stroke();}
@@ -60,6 +61,8 @@ function draw(canvas, card, name, year, back=false){
  for(const [x,y,sx,sy] of [[66,66,1,1],[834,66,-1,1],[66,1134,1,-1],[834,1134,-1,-1]]){c.save();c.translate(x,y);c.scale(sx,sy);c.strokeStyle=accent;c.lineWidth=1.6;shape(c,'M0 83 L0 0 L83 0 M0 55 Q33 8 55 0 M11 59 Q30 36 58 12 M0 32 Q32 32 32 0');c.fillStyle=accent;star(c,22,22,9);c.restore();}
  tracked(c,back?'THE ANNUAL FORTUNE':`THE ${year} FORTUNE`,450,89,19,accent,6);
  c.strokeStyle=accent+'78';line(c,[[105,120],[368,120]]);line(c,[[532,120],[795,120]]);c.fillStyle=accent;star(c,450,120,13);
+ // Festive fireworks are deliberately placed outside the mood illustration.
+ for(const [x,y,scale] of [[133,209,.79],[767,209,.79]]){c.save();c.translate(x,y);c.scale(scale,scale);c.strokeStyle=accent+'a0';c.fillStyle=accent;c.lineWidth=2;for(let i=0;i<12;i++){const a=i*TAU/12;const r=i%2?40:52;line(c,[[Math.cos(a)*14,Math.sin(a)*14],[Math.cos(a)*r,Math.sin(a)*r]]);circle(c,Math.cos(a)*(r+9),Math.sin(a)*(r+9),2.4,true);}star(c,0,0,9);c.restore();}
  // Every deck entry has unique orbital geometry, stars, and accent ornament.
  const cy=back?482:395, radius=back?276:251;
  c.save();c.translate(450,cy);
@@ -71,17 +74,18 @@ function draw(canvas, card, name, year, back=false){
  for(let i=0;i<54;i++){const a=random()*TAU,r=178+random()*64;c.fillStyle=accent+(i%3===0?'c0':'65');if(i%6===0)star(c,Math.cos(a)*r,Math.sin(a)*r,3+random()*7);else circle(c,Math.cos(a)*r,Math.sin(a)*r,1+random()*1.8,true);}
  const halo=c.createRadialGradient(0,0,20,0,0,200);halo.addColorStop(0,accent+'31');halo.addColorStop(1,accent+'00');c.fillStyle=halo;circle(c,0,0,200,true);
  c.save();if(back){c.scale(1.23,1.23);c.strokeStyle=accent;c.fillStyle=accent+'40';c.lineWidth=3;star(c,0,0,151,8,.31,true);star(c,0,0,104,4,.22,false);circle(c,0,0,49);c.fillStyle=accent;star(c,0,0,29);rays(c,163,181,16);}else{motif(c,card.icon,accent,base,card.variant);}c.restore();c.restore();
- if(back){tracked(c,'500 POSSIBILITIES',450,810,19,accent,5);text(c,'Your year awaits.',450,875,62,'Georgia, serif','#fff5e2');text(c,'Draw the card that belongs to you.',450,940,26,'Georgia, serif','#eee0d0');}
+ if(back){tracked(c,'500 POSSIBILITIES',450,810,19,accent,5);text(c,'Your year awaits.',450,875,62,'Georgia, serif','#fff5e2');text(c,`Happy New Year ${year}!`,450,940,34,'Georgia, serif',accent);text(c,wish,450,1000,25,'Georgia, serif','#eee0d0');}
  else{
   tracked(c,card.theme.toUpperCase(),450,697,19,accent,5);
   fit(c,card.title,450,756,63,755,'Georgia, serif','#fff5e2');
   c.strokeStyle=accent+'8a';line(c,[[185,807],[420,807]]);line(c,[[480,807],[715,807]]);c.fillStyle=accent;star(c,450,807,9);
   c.font='30px Georgia, serif';let lines=wrap(c,card.message,680);const y=862+(3-lines.length)*19;lines.forEach((s,i)=>text(c,s,450,y+i*40,30,'Georgia, serif','#fff5e8'));
-  tracked(c,'DRAWN FOR',450,1012,15,accent,5);
-  fit(c,name,450,1057,44,735,'Georgia, serif','#fff5e2');
+  tracked(c,`HAPPY NEW YEAR ${year}`,450,1007,21,accent,4);
+  fit(c,name,450,1050,44,735,'Georgia, serif','#fff5e2');
+  fit(c,wish,450,1090,23,730,'Georgia, serif','#eee0d0');
  }
- c.strokeStyle=accent+'60';line(c,[[110,1102],[790,1102]]);
+ c.strokeStyle=accent+'60';line(c,[[110,1115],[790,1115]]);
  tracked(c,back?'A LITTLE MAGIC FOR THE YEAR AHEAD':`NO. ${String(card.id).padStart(3,'0')} / 500     •     ${year}`,450,1141,15,accent,3);
 }
-root.FortuneArt={draw,icons:['sunrise','flame','hearts','tree','compass','coins','moon','star','book','balance','mountain','eye','sun','butterfly','target','rainbow','hourglass','lotus','key','lantern']};
+root.FortuneArt={draw,wish,icons:['sunrise','flame','hearts','tree','compass','coins','moon','star','book','balance','mountain','eye','sun','butterfly','target','rainbow','hourglass','lotus','key','lantern']};
 })(globalThis);

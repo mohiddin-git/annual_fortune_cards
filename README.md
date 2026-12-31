@@ -1,6 +1,6 @@
-# The Annual Fortune
+# The Annual Fortune — 2027 edition
 
-A responsive, static fortune-card website with 500 original fortunes and 20 illustrated moods. It uses HTML, CSS, JavaScript, and Canvas only. No account, API, database, analytics, build step, or third-party asset is required.
+A responsive, static fortune-card website with 500 original fortunes, 20 illustrated moods, and personalized New Year wishes on the site and downloadable cards. It uses HTML, CSS, JavaScript, and Canvas only. No account, API, database, analytics, build step, or third-party asset is required.
 
 ## Publish on GitHub Pages
 
@@ -30,10 +30,10 @@ Open `index.html` in a recent browser, or run `python3 -m http.server 8000` in t
 
 ## How it works
 
-- The user enters first name, last name and birth date. The names are normalized for case, Unicode compatibility and extra spaces, and the date is used in ISO format. An FNV-1a 64-bit hash of a versioned seed, the current local calendar year, and these normalized inputs selects an index from 0 to 499. The same inputs yield the same card across reloads and devices for that year. The next calendar year has its own deterministic draw; it may coincidentally select the same card. Different people may share a card (there are only 500), but the full entered name is printed on each personalized image. This is repeatable pseudo-random selection, not a claim of unique allocation or real divination.
-- The deck is composed of 20 themes with 25 cards each. Each card has its own title, message, number, seeded ornamental geometry and star arrangement, plus a mood-specific central illustration and palette. The download is a 1080 x 1440 PNG, rendered locally with Canvas. No date of birth is printed on the card. The download filename contains the year and card number rather than the user's name.
+- The user enters first name, last name and birth date. The names are normalized for case, Unicode compatibility and extra spaces, and the date is used in ISO format. An FNV-1a 64-bit hash of a versioned seed, the fixed edition year (2027), and these normalized inputs selects an index from 0 to 499. The same inputs yield the same card across reloads and devices for that year. The 2027 edition stays fixed regardless of the visitor’s device date. A future edition may coincidentally select the same card. Different people may share a card (there are only 500), but the full entered name is printed on each personalized image. This is repeatable pseudo-random selection, not a claim of unique allocation or real divination.
+- The deck is composed of 20 themes with 25 cards each. Each card has its own title, message, number, seeded ornamental geometry and star arrangement, plus a mood-specific central illustration and palette. The download is a 1080 x 1440 PNG, rendered locally with Canvas. No date of birth is printed on the card. The download filename contains the year and card number rather than the user's name. The card includes a Happy New Year greeting, the recipient's full name, festive firework ornaments, and a wish for joy, good health and new beginnings. The greeting follows the same calendar year as the fortune.
 - No personal details are stored by the application or transmitted to a backend. Browser autofill, downloaded files, and hosting access logs are controlled separately by the browser/host.
-- The year is derived from the visitor's device clock, not hard-coded. To preserve annual draws, **do not reorder, insert, or remove deck entries, change the hash algorithm, or change normalization** after launch. You may change visual styles without changing selection. If changing fortune texts, be aware the meaning of an existing draw can change.
+- The edition year is fixed at 2027 in `app.js` (`EDITION_YEAR`). The visitor’s actual device date is used only for birth-date validation. For a future release, update the edition constant and the fallback year labels in `index.html`. To preserve annual draws, **do not reorder, insert, or remove deck entries, change the hash algorithm, or change normalization** after launch. You may change visual styles without changing selection. If changing fortune texts, be aware the meaning of an existing draw can change.
 - This is for entertainment and reflection, not factual prediction or professional advice.
 
 ## Files
